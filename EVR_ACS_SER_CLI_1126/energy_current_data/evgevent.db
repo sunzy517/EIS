@@ -1,0 +1,11 @@
+record(evoevent, "$(SUB):SQMevt$(NUM)") {
+        field(DTYP, "SINAP STD-EVO")
+        field(OUT, "#C$(CARD) S0 @")
+        field(SCAN, "Passive")
+        field(PINI, "YES")
+        field(ENM, "$(ENM)")
+        field(DELY, "$(DLY)")
+        field(MODE, "$(MODE)")
+        field(ENMCTRL, "$(CTRL)")
+        field(SEQADDR, "$(NUM)")
+}

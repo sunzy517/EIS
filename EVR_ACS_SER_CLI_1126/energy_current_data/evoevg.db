@@ -1,0 +1,67 @@
+record(evoevg, "$(SUB)") 
+{
+	field(SCAN,"Passive")
+	field(PINI,"YES")
+	field(DTYP, "SINAP STD-EVO")
+	field(OUT, "#C$(CARD) S0 @")
+	field(MCP, "1")
+	field(ADIV, "1")
+	field(RDIV, "1")
+	field(CLKMODE, "13")
+	field(SEQINT1, "YES")
+	field(SEQINT2, "YES")
+	field(INTENA, "YES")
+	field(ENAB, "YES")
+	field(SEQENA, "YES")
+	field(CHECK, "YES")
+	field(BYNUM, "YES")
+	field(UPDATE, "YES")
+}
+
+record(waveform,"$(SUB):TBL") 
+{
+        field(SCAN, "Passive")
+        field(PINI, "YES")
+        field(DTYP, "SINAP STD-EVO")
+        field(INP, "#C$(CARD) S0 @")
+        field(FTVL, "FLOAT")
+        field(NELM, "2000")
+}
+
+record(event,"$(SUB):SEQINT1") 
+{
+        field(DTYP, "SINAP STD-EVO")
+        field(INP, "#C$(CARD) S0 @SEQINT1")
+        field(PINI, "YES")
+        field(SCAN, "I/O Intr")
+	field(FLNK, "$(SUB):BUKTBL")
+}
+
+record(calcout, "$(SUB):BUKTBL")
+{
+        field(SCAN,"Passive")                
+        field(CALC, "(B>0)?(A+1):0")         
+        field(INPA, "$(SUB):BUKTBL.VAL  NPP")
+	field(INPB, "$(SUB):BUSY.VAL")
+        field(OUT, "$(SUB).BUKINX PP")     
+        field(OOPT, "On Change") 
+}
+
+record(event,"$(SUB):SEQINT2") 
+{
+        field(DTYP, "SINAP STD-EVO")
+        field(INP, "#C$(CARD) S0 @SEQINT2")
+        field(PINI, "YES")
+        field(SCAN, "I/O Intr")
+        field(FLNK, "$(SUB):BUSY")
+}
+
+record(calcout, "$(SUB):BUSY")
+{
+        field(SCAN,"Passive")
+        field(CALC, "(A<1)?(A+B):0")
+        field(INPA, "$(SUB):BUSY.VAL  NPP")
+        field(INPB, "$(SUB).UPDATEFLG")
+        field(OUT, "$(SUB).BUSY PP")
+        field(OOPT, "On Change")
+}
